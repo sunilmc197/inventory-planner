@@ -112,6 +112,10 @@ graph TD
    - *Cause*: Instantiating `Event` and passing `state=ctx.state` (which is a State object) instead of a plain delta dict.
    - *Fix*: Change all events to pass raw dict state deltas: `state={"approved": True, "status": "approved"}`.
 
+## Demo Script
+
+A spoken presentation script is available at [DEMO_SCRIPT.txt](DEMO_SCRIPT.txt). It provides a step-by-step walkthrough narration timed for approximately 3-4 minutes to demo this inventory planner.
+
 ## Push to GitHub
 
 1. Create a new repo at https://github.com/new

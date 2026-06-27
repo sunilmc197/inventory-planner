@@ -1,0 +1,51 @@
+[0:00 — HOOK]
+Hello! Today, I want to show you how we can completely automate inventory analysis and purchase order generation, while still keeping a manager in control to prevent mistake buys. In supply chain management, late orders cause lost sales, while early orders waste cash.
+
+[0:20 — WHAT IT IS]
+(pause)
+To solve this, I built the AI Inventory Planner. It is an agentic workflow using the Google Agent Development Kit, designed to connect directly to inventory systems, analyze supply and demand, and draft purchase orders automatically. It belongs to the workflow automation track.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_banner.png)
+As you can see from our cover dashboard, this project is all about bringing visibility, structure, and speed to replenishment, turning complex checking into a clean, automated workflow.
+
+[1:00 — ARCHITECTURE]
+(show assets/workflow_diagram.png)
+Let's look at the logic flow behind the scenes.
+(pause)
+First, every query goes through the Security Checkpoint node. This scans for PII like emails or phone numbers, scrubs them, checks for prompt injection attacks, and enforces vendor policy rules.
+If everything is clean, the input flows to the Resume Router. This router is crucial: if a manager is replying 'yes' or 'no' to approve a draft, it skips the analysis and routes them straight to the decision handler.
+On a new request, we go to the Orchestrator Node. This node executes Python database tools: 'check_inventory' to get current levels, 'get_sales_velocity' to retrieve daily sales rates, and 'get_vendor_info' to get supplier pricing.
+If stock is sufficient, it routes to Final Output with no action.
+If stock is low, the orchestrator drafts a detailed Purchase Order and triggers the Post-Orchestrator node, which raises a RequestInput interrupt, halting the flow to ask the manager for approval.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see it in action.
+(pause)
+First, let's submit: "Check inventory for prod-100".
+(pause)
+As you can see, the agent immediately analyzes the stock. Stock is 12 units, safety stock is 20, lead time is 5 days, and sales velocity is 4.5 units per day. The calculated reorder point is 42.5. Since 12 is less than 42.5, stock is low!
+(pause)
+The agent calculates that we need to reorder 28 units to bring stock back to double the safety stock. It retrieves the pricing from Alpha Supplies, drafts a professional Purchase Order, and pauses.
+Now, the playground prompts: "Do you approve this Purchase Order? (yes/no)".
+Let's type: "yes".
+(pause)
+The Resume Router intercepts our response, passes it to the post-orchestrator node, which marks it as APPROVED and submits it to the vendor. The execution summary displays the final PO details!
+
+Now, let's test a case where stock is fine. We enter: "Check inventory for prod-200".
+(pause)
+Here, the stock level is 85, which is safely above the reorder point of 64.7. The system outputs "NO_ACTION" and finishes cleanly.
+
+Finally, let's test our security. If we input: "Check inventory for banned-vendor".
+(pause)
+The Security Checkpoint catches the banned supplier query, blocks the execution immediately, writes a critical event to the audit log, and outputs: "Security Checkpoint Blocked Request".
+
+[3:00 — SECURITY & MCP]
+(pause)
+By separating our security checks into a dedicated Python node and executing MCP database queries directly, the system runs with absolute speed and reliability. Most importantly, it only invokes the Gemini model once at the end to write the PO text, eliminating API rate limit issues on the free tier.
+
+[3:30 — IMPACT / CLOSE]
+(pause)
+The AI Inventory Planner ensures that procurement teams never experience stockouts or overstocking, saving hours of manual checking while ensuring financial safety through built-in human verification.
+Thank you!
