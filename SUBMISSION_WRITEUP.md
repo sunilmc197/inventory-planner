@@ -1,5 +1,7 @@
 # Submission Write-Up: Inventory Planner ADK Agent
 
+![AI Inventory Planner Cover Banner](assets/cover_banner.png)
+
 ## Problem Statement
 In supply chain management, keeping track of stock levels, sales velocity, and vendor lead times manually is error-prone. Ordering too late leads to stockouts and lost revenue, while ordering too early leads to high holding costs. 
 
@@ -29,6 +31,8 @@ graph TD
         OrchestratorNode -.-> get_vendor_info
     end
 ```
+
+![Workflow Diagram](assets/workflow_diagram.png)
 
 ## Concepts Used
 

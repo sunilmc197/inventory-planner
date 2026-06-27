@@ -1,5 +1,7 @@
 # Inventory Planner
 
+![AI Inventory Planner Cover Banner](assets/cover_banner.png)
+
 An agentic workflow built on the Google ADK (Agent Development Kit) framework to automate inventory analysis, detect low stock levels, and coordinate vendor purchase orders (POs) with Human-in-the-Loop (HITL) manager approval.
 
 ## Prerequisites
@@ -58,6 +60,8 @@ graph TD
         OrchestratorNode -.-> get_vendor_info
     end
 ```
+
+![Workflow Diagram](assets/workflow_diagram.png)
 
 ## How to Run
 
